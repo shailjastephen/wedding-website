@@ -269,9 +269,14 @@
   }
   .choice input { position: absolute; opacity: 0; pointer-events: none; }
   .choice input:checked + span { font-weight: 500; }
-  .choice label:has(input:checked) { border-color: var(--accent); background: rgba(125,143,105,0.1); color: var(--accent-dark); }
+  .choice label.on, .choice label:has(input:checked) { border-color: var(--accent); background: rgba(125,143,105,0.1); color: var(--accent-dark); }
   .choice label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  .event-row { margin-bottom: 0.9rem; }
+  .event-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
+  .guest.plus .plus-body { display: none; margin-top: 0.4rem; }
+  .guest.plus.bringing .plus-body { display: block; }
+  .summary .events { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.85rem; }
   .extra { display: none; margin-top: 1rem; gap: 1rem; flex-direction: column; }
   .guest.attending .extra { display: flex; }
 
@@ -544,13 +549,13 @@
     <div class="divider"></div>
 
     <div class="rsvp-box">
-      <!-- Step 1: Email lookup -->
+      <!-- Step 1: Find your invitation -->
       <div id="step-lookup">
-        <p class="lead" style="margin-bottom:1.75rem">Enter the email address your invitation was sent to and we'll find your party.</p>
+        <p class="lead" style="margin-bottom:1.75rem">Enter your first and last name as they appear on your invitation, and we'll find your party.</p>
         <form id="lookup-form" novalidate>
-          <label class="field-label" for="lookup-email">Email address</label>
+          <label class="field-label" for="lookup-query">Your full name</label>
           <div class="lookup-row">
-            <input type="email" id="lookup-email" placeholder="you@example.com" autocomplete="email" required />
+            <input type="text" id="lookup-query" placeholder="e.g. Jane Smith" autocomplete="name" required />
             <button type="submit" class="btn" id="lookup-btn">Find Invite</button>
           </div>
           <div class="msg" id="lookup-msg" role="alert"></div>
@@ -601,55 +606,30 @@
 // Wedding date/time (used for the countdown)
 const WEDDING_DATE = new Date("2027-05-15T17:30:00-04:00");
 
-// Meal options shown to attending guests. Set to [] to hide the meal question.
-const MEAL_OPTIONS = ["Filet Mignon", "Herb-Roasted Salmon", "Wild Mushroom Risotto (V)", "Kids' Meal"];
+// Dinner choices for the reception, e.g. ["Chicken", "Fish", "Vegetarian"].
+// Leave as [] for no dinner question. (If you add choices, add a "Meal" column to the sheet too.)
+const MEAL_OPTIONS = [];
+const MEAL_EVENT = "reception";
 
-/*  GUEST LIST
-    One row per guest:  email, full name, plus-one allowed (yes/no)
-    - Several guests can share one email; they show up together as a party.
-    - A guest can have more than one email: separate them with "|"
-        e.g.  sarah@example.com|sarah.work@example.com, Sarah Lee, no
-    - The first line is the header and is ignored.
-    - You can paste this straight from a spreadsheet saved as CSV.      */
-const GUEST_LIST_CSV = `
-email,name,plus_one
-smith.family@example.com,Robert Smith,no
-smith.family@example.com,Linda Smith,no
-smith.family@example.com,Olivia Smith,no
-mike.jones@example.com,Michael Jones,yes
-sarah@example.com|sarah.work@example.com,Sarah Lee,no
-sarah@example.com,David Lee,no
-grandma.rose@example.com,Rose Thompson,no
-`;
+/*  GUEST LIST & RSVPs — GOOGLE SHEET
+    Your guest list lives in a Google Sheet, and every RSVP is written back
+    into it. Paste the Web app URL from your sheet's Apps Script here
+    (it looks like https://script.google.com/macros/s/..../exec).
+    Guests are found by full name; everyone with the same Party ID is shown together.
+    While this is blank, the RSVP tab runs in DEMO mode with sample guests
+    (try "Robert Smith" or "Michael Jones") and saves nothing.            */
+const RSVP_API_URL = "https://script.google.com/macros/s/AKfycbwsscZAAmzg7AkoUtTMVzJtboIRW9iIyX3-Om4kP46JMtbJrCQgRVcjm3RAdj3qwQLBBw/exec";
 
-/*  OPTIONAL: load the guest list from a URL instead (a CSV file next to
-    this page, or a Google Sheet published as CSV via
-    File → Share → Publish to web → CSV). Same columns as above.
-    Leave as "" to use GUEST_LIST_CSV.                                  */
-const GUEST_LIST_URL = "";
-
-/*  WHERE RSVPs GO
-    Option A (recommended): a Google Apps Script web app that writes each
-    RSVP to a Google Sheet. Paste its /exec URL here. Script below.
-    Option B: leave RSVP_ENDPOINT blank and RSVPs open the guest's email
-    app with a pre-filled message to RSVP_EMAIL.
-
-    --- Google Apps Script (Extensions → Apps Script in your Sheet) ---
-    function doPost(e) {
-      const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("RSVPs")
-                 || SpreadsheetApp.getActiveSpreadsheet().insertSheet("RSVPs");
-      const data = JSON.parse(e.postData.contents);
-      if (sheet.getLastRow() === 0)
-        sheet.appendRow(["Submitted","Email","Guest","Attending","Meal","Dietary","Plus-one of","Note"]);
-      data.guests.forEach(g => sheet.appendRow([
-        new Date(), data.email, g.name, g.attending ? "Yes" : "No",
-        g.meal || "", g.dietary || "", g.plusOneOf || "", data.note || ""
-      ]));
-      return ContentService.createTextOutput("ok");
-    }
-    Deploy → New deployment → Web app → Execute as: Me, Access: Anyone.  */
-const RSVP_ENDPOINT = "";
+// Shown in error messages so guests can reach you
 const RSVP_EMAIL = "shailjaandstephen@example.com";
+
+// Events guests can be invited to, in the order shown on the RSVP form.
+// "key" must match the script (Code.gs); "label" and "short" are what guests see.
+const EVENTS = [
+  { key: "ceremony",  label: "Ceremony",                               short: "Ceremony" },
+  { key: "pizza",     label: "Pizza Party · Friday, May 14",           short: "Pizza Party" },
+  { key: "reception", label: "Wedding Reception · Saturday, May 15",   short: "Reception" }
+];
 
 // Password guests must enter to see the site (letters are not case-sensitive).
 const SITE_PASSWORD = "j00j";
@@ -713,240 +693,244 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-// ---------- Guest list parsing ----------
-function parseCSV(text) {
-  const rows = [];
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (!line) continue;
-    // simple CSV split that respects quoted fields
-    const cells = []; let cur = "", q = false;
-    for (let i = 0; i < line.length; i++) {
-      const c = line[i];
-      if (c === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
-      else if (c === "," && !q) { cells.push(cur.trim()); cur = ""; }
-      else cur += c;
-    }
-    cells.push(cur.trim());
-    rows.push(cells);
-  }
-  // drop header row if present
-  if (rows.length && /email/i.test(rows[0][0])) rows.shift();
-  return rows
-    .filter(r => r[0] && r[1])
-    .map(r => ({
-      emails: r[0].split("|").map(e => e.trim().toLowerCase()).filter(Boolean),
-      name: r[1],
-      plusOne: /^(y|yes|true|1)$/i.test(r[2] || "")
-    }));
+// ---------- RSVP: talking to the Google Sheet ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(body) {
+  if (!RSVP_API_URL) return demoApi(body);
+  const res = await fetch(RSVP_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },   // avoids a CORS preflight Apps Script can't answer
+    body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Request failed");
+  return data;
 }
 
-let GUESTS = null;
-async function loadGuests() {
-  if (GUESTS) return GUESTS;
-  let csv = GUEST_LIST_CSV;
-  if (GUEST_LIST_URL) {
-    const res = await fetch(GUEST_LIST_URL, { cache: "no-store" });
-    if (!res.ok) throw new Error("Could not load guest list");
-    csv = await res.text();
-  }
-  GUESTS = parseCSV(csv);
-  return GUESTS;
+// Demo mode (only while RSVP_API_URL is blank) so the page can be tried out.
+const DEMO_ROWS = [
+  { party: "SMITH", name: "Robert Smith", plusOne: false, invited: { ceremony: false, pizza: true, reception: true } },
+  { party: "SMITH", name: "Linda Smith",  plusOne: false, invited: { ceremony: false, pizza: true, reception: true } },
+  { party: "JONES", name: "Michael Jones", plusOne: true, invited: { ceremony: true, pizza: true, reception: true } }
+];
+const demoSaved = {};
+async function demoApi(body) {
+  await new Promise(r => setTimeout(r, 300));
+  const n = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  const hit = DEMO_ROWS.find(r => n(r.name) === n(body.query));
+  if (!hit) return { ok: true, found: false };
+  if (body.action === "submit") { demoSaved[hit.party] = body; return { ok: true }; }
+  const saved = demoSaved[hit.party] || {};
+  return {
+    ok: true, found: true, note: saved.note || "",
+    guests: DEMO_ROWS.filter(r => r.party === hit.party).map(r => {
+      const g = (saved.guests || []).find(x => x.name === r.name) || {};
+      return { name: r.name, plusOneAllowed: r.plusOne, invited: r.invited, rsvp: g.rsvp || {}, meal: g.meal || "", dietary: g.dietary || "" };
+    }),
+    plusOnes: (saved.plusOnes || []).filter(p => p.bringing)
+  };
 }
 
 // ---------- RSVP flow ----------
-const $ = id => document.getElementById(id);
 const stepLookup = $("step-lookup"), stepParty = $("step-party"), stepConfirm = $("step-confirm");
-let currentEmail = "", currentParty = [];
+let currentQuery = "", currentParty = null;
+const first = n => String(n).split(" ")[0];
 
 function showStep(el) {
   [stepLookup, stepParty, stepConfirm].forEach(s => s.classList.toggle("hidden", s !== el));
+  document.getElementById("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function savedResponses(email) {
-  try { return JSON.parse(localStorage.getItem("rsvp:" + email)) || null; } catch { return null; }
-}
-
-$("lookup-form").addEventListener("submit", async e => {
-  e.preventDefault();
+async function findParty(query) {
   const msg = $("lookup-msg");
-  const email = $("lookup-email").value.trim().toLowerCase();
-  msg.className = "msg error";
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    msg.textContent = "Please enter a valid email address.";
-    return;
-  }
-
   $("lookup-btn").disabled = true;
   msg.className = "msg"; msg.textContent = "Looking up your invitation…";
   try {
-    const guests = await loadGuests();
-    const party = guests.filter(g => g.emails.includes(email));
-    if (!party.length) {
+    const data = await api({ action: "lookup", query });
+    if (!data.found) {
       msg.className = "msg error";
-      msg.textContent = "We couldn't find an invitation for that email. Please try the address your invite was sent to, or contact us at " + RSVP_EMAIL + ".";
+      msg.textContent = data.ambiguous
+        ? "More than one guest has that name. Please email us at " + RSVP_EMAIL + " and we'll help you RSVP."
+        : "We couldn't find that name. Please enter your first and last name as they appear on your invitation, or email us at " + RSVP_EMAIL + ".";
       return;
     }
     msg.textContent = "";
-    currentEmail = email;
-    currentParty = party;
-    renderParty(party, savedResponses(email));
+    currentQuery = query; currentParty = data;
+    renderParty(data);
     showStep(stepParty);
   } catch (err) {
-    msg.className = "msg error";
-    msg.textContent = "Sorry, something went wrong loading the guest list. Please try again later.";
     console.error(err);
+    msg.className = "msg error";
+    msg.textContent = "Sorry, something went wrong. Please try again in a moment, or email us at " + RSVP_EMAIL + ".";
   } finally {
     $("lookup-btn").disabled = false;
   }
+}
+
+$("lookup-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("lookup-query").value.trim();
+  if (!/\S+\s+\S+/.test(q)) {
+    $("lookup-msg").className = "msg error";
+    $("lookup-msg").textContent = "Please enter your first and last name.";
+    return;
+  }
+  findParty(q);
 });
 
-function guestCard(g, idx, prev, isPlusOne = false, hostName = "") {
-  const p = prev || {};
-  const att = p.attending === true ? "yes" : p.attending === false ? "no" : "";
-  const mealSelect = MEAL_OPTIONS.length ? `
-      <div>
-        <label class="field-label" for="meal-${idx}">Meal selection</label>
-        <select id="meal-${idx}" name="meal">
-          <option value="">Choose one…</option>
-          ${MEAL_OPTIONS.map(m => `<option ${p.meal === m ? "selected" : ""}>${esc(m)}</option>`).join("")}
-        </select>
-      </div>` : "";
-  const nameField = isPlusOne ? `
-      <div>
-        <label class="field-label" for="pname-${idx}">Guest's full name</label>
-        <input type="text" id="pname-${idx}" name="pname" placeholder="Full name" value="${esc(p.name || "")}" />
-      </div>` : "";
-  return `
-    <div class="guest ${att === "yes" ? "attending" : att === "no" ? "declined" : ""}" data-idx="${idx}"
-         data-name="${esc(g.name)}" data-plusone="${isPlusOne ? "1" : ""}" data-host="${esc(hostName)}">
-      <div class="guest-name">${isPlusOne ? "Guest of " + esc(hostName) : esc(g.name)}${isPlusOne ? '<span class="tag">Plus-one</span>' : ""}</div>
-      <div class="choice">
-        <label><input type="radio" name="att-${idx}" value="yes" ${att === "yes" ? "checked" : ""}><span>${isPlusOne ? "Bringing a guest" : "Joyfully accepts"}</span></label>
-        <label><input type="radio" name="att-${idx}" value="no" ${att === "no" ? "checked" : ""}><span>${isPlusOne ? "No guest" : "Regretfully declines"}</span></label>
-      </div>
-      <div class="extra">
-        ${nameField}
-        ${mealSelect}
-        <div>
-          <label class="field-label" for="diet-${idx}">Dietary restrictions / allergies</label>
-          <input type="text" id="diet-${idx}" name="diet" placeholder="None" value="${esc(p.dietary || "")}" />
-        </div>
-      </div>
+function choice(name, value, yesLabel, noLabel) {
+  const v = value === true ? "yes" : value === false ? "no" : "";
+  return `<div class="choice">
+      <label><input type="radio" name="${name}" value="yes" ${v === "yes" ? "checked" : ""}><span>${yesLabel}</span></label>
+      <label><input type="radio" name="${name}" value="no" ${v === "no" ? "checked" : ""}><span>${noLabel}</span></label>
     </div>`;
 }
 
-function renderParty(party, saved) {
-  const prevByKey = {};
-  (saved?.guests || []).forEach(g => { prevByKey[g.plusOneOf ? "+" + g.plusOneOf : g.name] = g; });
+const invitedEvents = inv => EVENTS.filter(e => inv && inv[e.key]);
 
-  const first = n => n.split(" ")[0];
-  const names = party.map(g => first(g.name));
+function eventRows(idx, invited, prevRsvp) {
+  return invitedEvents(invited).map(e =>
+    `<div class="event-row" data-event="${e.key}"><div class="event-label">${esc(e.label)}</div>${choice(`ev-${e.key}-${idx}`, (prevRsvp || {})[e.key], "Will attend", "Can't make it")}</div>`
+  ).join("");
+}
+
+function extras(idx, prev) {
+  const mealEvent = EVENTS.find(e => e.key === MEAL_EVENT);
+  const meal = MEAL_OPTIONS.length && mealEvent ? `
+      <div class="meal-field">
+        <label class="field-label" for="meal-${idx}">Dinner selection (${esc(mealEvent.short)})</label>
+        <select id="meal-${idx}" name="meal">
+          <option value="">Choose one…</option>
+          ${MEAL_OPTIONS.map(m => `<option ${prev.meal === m ? "selected" : ""}>${esc(m)}</option>`).join("")}
+        </select>
+      </div>` : "";
+  return `<div class="extra">
+      ${meal}
+      <div><label class="field-label" for="diet-${idx}">Dietary restrictions / allergies</label>
+        <input type="text" id="diet-${idx}" name="diet" placeholder="None" value="${esc(prev.dietary || "")}" /></div>
+    </div>`;
+}
+
+function renderParty(data) {
+  const guests = data.guests.filter(g => invitedEvents(g.invited).length);
+  data.guests = guests;
+  const names = guests.map(g => first(g.name));
   const greeting = names.length === 1 ? names[0]
     : names.length === 2 ? names.join(" & ")
     : names.slice(0, -1).join(", ") + " & " + names[names.length - 1];
-
   $("party-title").textContent = "Welcome, " + greeting + "!";
-  $("party-sub").textContent = party.length === 1
-    ? "We've reserved a spot for you. Please let us know if you can make it."
-    : `We've reserved ${party.length} spots for your party. Please respond for each guest.`;
+  $("party-sub").textContent = guests.length === 1
+    ? "Please let us know which celebrations you can join."
+    : `We've reserved ${guests.length} spots for your party. Please respond for each guest.`;
 
   let html = "", idx = 0;
-  for (const g of party) {
-    html += guestCard(g, idx++, prevByKey[g.name]);
-    if (g.plusOne) {
-      const prev = prevByKey["+" + g.name];
-      html += guestCard({ name: "" }, idx++, prev ? { ...prev, attending: true } : (saved ? { attending: false } : null), true, g.name);
+  guests.forEach(g => {
+    const inv = JSON.stringify(g.invited).replace(/"/g, "&quot;");
+    html += `<div class="guest" data-kind="guest" data-idx="${idx}" data-name="${esc(g.name)}" data-invited="${inv}">
+        <div class="guest-name">${esc(g.name)}</div>
+        ${eventRows(idx, g.invited, g.rsvp)}
+        ${extras(idx, g)}
+      </div>`;
+    idx++;
+    if (g.plusOneAllowed) {
+      const po = (data.plusOnes || []).find(p => p.of === g.name);
+      const bringing = po ? Object.values(po.rsvp || {}).some(v => v === true) : null;
+      html += `<div class="guest plus" data-kind="plus" data-idx="${idx}" data-host="${esc(g.name)}" data-invited="${inv}">
+          <div class="guest-name">Guest of ${esc(first(g.name))}<span class="tag">Plus-one</span></div>
+          <div class="event-row"><div class="event-label">Will ${esc(first(g.name))} bring a guest?</div>${choice(`bring-${idx}`, bringing, "Yes", "No")}</div>
+          <div class="plus-body">
+            <div class="event-row"><label class="field-label" for="pname-${idx}">Guest's full name</label>
+              <input type="text" id="pname-${idx}" name="pname" placeholder="Full name" value="${esc((po && po.name) || "")}" /></div>
+            ${eventRows(idx, g.invited, po && po.rsvp)}
+            ${extras(idx, po || {})}
+          </div>
+        </div>`;
+      idx++;
     }
-  }
+  });
   $("guest-list").innerHTML = html;
-  $("party-note").value = saved?.note || "";
+  $("party-note").value = data.note || "";
   $("party-msg").textContent = "";
-
   document.querySelectorAll("#guest-list .guest").forEach(card => {
-    card.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener("change", () => {
-      card.classList.toggle("attending", r.value === "yes" && r.checked);
-      card.classList.toggle("declined", r.value === "no" && r.checked);
-    }));
+    card.addEventListener("change", () => refreshCard(card));
+    refreshCard(card);
   });
 }
 
+const picked = (card, name) => { const r = card.querySelector(`input[name="${name}"]:checked`); return r ? r.value === "yes" : null; };
+const cardEvents = card => invitedEvents(JSON.parse(card.dataset.invited));
+const cardAnswers = card => { const a = {}; cardEvents(card).forEach(e => { a[e.key] = picked(card, `ev-${e.key}-${card.dataset.idx}`); }); return a; };
+
+function refreshCard(card) {
+  card.querySelectorAll(".choice label").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+  if (card.dataset.kind === "plus") card.classList.toggle("bringing", picked(card, `bring-${card.dataset.idx}`) === true);
+  const a = cardAnswers(card), vals = Object.values(a);
+  const any = vals.some(v => v === true);
+  card.classList.toggle("attending", any);
+  card.classList.toggle("declined", vals.length > 0 && vals.every(v => v === false));
+  const meal = card.querySelector(".meal-field");
+  if (meal) meal.style.display = a[MEAL_EVENT] === true ? "" : "none";
+}
+
 $("back-btn").addEventListener("click", () => showStep(stepLookup));
-$("restart-btn").addEventListener("click", () => {
-  if (currentParty.length) { renderParty(currentParty, savedResponses(currentEmail)); showStep(stepParty); }
-  else showStep(stepLookup);
-});
+$("restart-btn").addEventListener("click", () => findParty(currentQuery));
 
 $("step-party").addEventListener("submit", async e => {
   e.preventDefault();
-  const msg = $("party-msg");
-  msg.textContent = "";
-  const guests = [];
+  const msg = $("party-msg"); msg.textContent = "";
+  const guests = [], plusOnes = [];
   let problem = "";
 
-  document.querySelectorAll("#guest-list .guest").forEach(card => {
-    if (problem) return;
-    const idx = card.dataset.idx;
-    const isPlus = !!card.dataset.plusone;
-    const choice = card.querySelector(`input[name="att-${idx}"]:checked`);
-    const label = isPlus ? "the guest of " + card.dataset.host : card.dataset.name;
-    if (!choice) { problem = `Please let us know whether ${label} will attend.`; return; }
-    const attending = choice.value === "yes";
-    if (isPlus && !attending) return; // no plus-one being brought — skip
+  for (const card of document.querySelectorAll("#guest-list .guest")) {
+    const rsvp = cardAnswers(card);
+    const unanswered = Object.values(rsvp).some(v => v === null);
     const meal = card.querySelector('[name="meal"]')?.value || "";
-    let name = card.dataset.name;
-    if (isPlus) {
-      name = card.querySelector('[name="pname"]').value.trim();
-      if (!name) { problem = `Please enter the name of ${card.dataset.host}'s guest.`; return; }
+    const dietary = card.querySelector('[name="diet"]')?.value.trim() || "";
+    const needsMeal = rsvp[MEAL_EVENT] === true && MEAL_OPTIONS.length && !meal;
+    if (card.dataset.kind === "guest") {
+      const who = card.dataset.name;
+      if (unanswered) { problem = `Please answer for each celebration for ${who}.`; break; }
+      if (needsMeal) { problem = `Please choose a dinner for ${who}.`; break; }
+      guests.push({ name: who, rsvp, meal, dietary });
+    } else {
+      const host = card.dataset.host, bring = picked(card, `bring-${card.dataset.idx}`);
+      if (bring === null) { problem = `Please let us know if ${first(host)} is bringing a guest.`; break; }
+      if (!bring) { plusOnes.push({ of: host, bringing: false }); continue; }
+      const name = card.querySelector('[name="pname"]').value.trim();
+      if (!name) { problem = `Please enter the name of ${first(host)}'s guest.`; break; }
+      if (unanswered) { problem = `Please answer for each celebration for ${name}.`; break; }
+      if (needsMeal) { problem = `Please choose a dinner for ${name}.`; break; }
+      plusOnes.push({ of: host, bringing: true, name, rsvp, meal, dietary });
     }
-    if (attending && MEAL_OPTIONS.length && !meal) { problem = `Please choose a meal for ${isPlus ? name : card.dataset.name}.`; return; }
-    guests.push({
-      name, attending,
-      meal: attending ? meal : "",
-      dietary: attending ? card.querySelector('[name="diet"]').value.trim() : "",
-      plusOneOf: isPlus ? card.dataset.host : ""
-    });
-  });
-
+  }
   if (problem) { msg.textContent = problem; return; }
 
-  const payload = { email: currentEmail, guests, note: $("party-note").value.trim(), submittedAt: new Date().toISOString() };
+  const payload = { action: "submit", query: currentQuery, guests, plusOnes, note: $("party-note").value.trim() };
   const btn = $("submit-btn");
   btn.disabled = true; btn.textContent = "Sending…";
-
   try {
-    if (RSVP_ENDPOINT) {
-      // text/plain avoids a CORS preflight, which Google Apps Script doesn't support
-      await fetch(RSVP_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    } else {
-      const lines = guests.map(g => `${g.name}${g.plusOneOf ? " (guest of " + g.plusOneOf + ")" : ""}: ${g.attending ? "ATTENDING" : "Not attending"}${g.meal ? " | Meal: " + g.meal : ""}${g.dietary ? " | Dietary: " + g.dietary : ""}`);
-      const body = `RSVP from ${currentEmail}\n\n${lines.join("\n")}${payload.note ? "\n\nNote: " + payload.note : ""}`;
-      window.location.href = `mailto:${RSVP_EMAIL}?subject=${encodeURIComponent("Wedding RSVP – " + currentEmail)}&body=${encodeURIComponent(body)}`;
-    }
-    try { localStorage.setItem("rsvp:" + currentEmail, JSON.stringify(payload)); } catch {}
+    await api(payload);
     showConfirmation(payload);
   } catch (err) {
     console.error(err);
-    msg.textContent = "Sorry, we couldn't send your RSVP. Please try again or email us at " + RSVP_EMAIL + ".";
+    msg.textContent = "Sorry, we couldn't save your RSVP. Please try again, or email us at " + RSVP_EMAIL + ".";
   } finally {
     btn.disabled = false; btn.textContent = "Send RSVP";
   }
 });
 
-function showConfirmation(payload) {
-  const anyYes = payload.guests.some(g => g.attending);
+function showConfirmation(p) {
+  const people = [...p.guests, ...p.plusOnes.filter(x => x.bringing)];
+  const anyYes = people.some(g => Object.values(g.rsvp).some(v => v === true));
   $("confirm-text").textContent = anyYes
-    ? "We can't wait to celebrate with you!"
-    : "We'll miss you, and thank you for letting us know.";
-  if (!RSVP_ENDPOINT) $("confirm-text").textContent += " Please press send in the email that just opened to finish your RSVP.";
-  $("confirm-summary").innerHTML = payload.guests.map(g => `
-    <div><span>${esc(g.name)}${g.meal ? ` <small style="color:var(--muted)">· ${esc(g.meal)}</small>` : ""}</span>
-    <span class="${g.attending ? "yes" : "no"}">${g.attending ? "Attending" : "Declined"}</span></div>`).join("");
+    ? "Your RSVP is saved. We can't wait to celebrate with you!"
+    : "Your RSVP is saved. We'll miss you, and thank you for letting us know.";
+  $("confirm-summary").innerHTML = people.map(g => `
+    <div><span>${esc(g.name)}</span>
+      <span class="events">${EVENTS.filter(e => e.key in g.rsvp).map(e =>
+        `<span class="${g.rsvp[e.key] ? "yes" : "no"}">${esc(e.short)}: ${g.rsvp[e.key] ? "Attending" : "Not attending"}</span>`).join("")}</span></div>`).join("");
   showStep(stepConfirm);
 }
 </script>
