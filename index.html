@@ -273,6 +273,8 @@
   .choice label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .event-row { margin-bottom: 0.9rem; }
+  .event-meta { font-size: 0.85rem; color: var(--muted); margin: -0.25rem 0 0.55rem; }
+  .event-meta a { color: var(--accent-dark); }
   .event-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.45rem; }
   .guest.plus .plus-body { display: none; margin-top: 0.4rem; }
   .guest.plus.bringing .plus-body { display: block; }
@@ -624,11 +626,18 @@ const RSVP_API_URL = "https://script.google.com/macros/s/AKfycbwsscZAAmzg7AkoUtT
 const RSVP_EMAIL = "shailjaandstephen@example.com";
 
 // Events guests can be invited to, in the order shown on the RSVP form.
-// "key" must match the script (Code.gs); "label" and "short" are what guests see.
+// Guests only see the events their row in the sheet says "Yes" to.
+// "key" must match the script (Code.gs); the other fields are what guests see.
 const EVENTS = [
-  { key: "ceremony",  label: "Ceremony",                               short: "Ceremony" },
-  { key: "pizza",     label: "Pizza Party · Friday, May 14",           short: "Pizza Party" },
-  { key: "reception", label: "Wedding Reception · Saturday, May 15",   short: "Reception" }
+  { key: "ceremony", label: "Ceremony · Friday, May 14", short: "Ceremony",
+    when: "11:30 AM – 2:00 PM", where: "Blithewold, Bristol, RI",
+    map: "https://www.google.com/maps/search/?api=1&query=Blithewold+Mansion+Gardens+Arboretum+Bristol+RI" },
+  { key: "pizza", label: "Pizza Party · Friday, May 14", short: "Pizza Party",
+    when: "7:00 – 10:00 PM", where: "Pizza Marvin, 468 Wickenden St, Providence",
+    map: "https://www.google.com/maps/search/?api=1&query=Pizza+Marvin+468+Wickenden+St+Providence+RI" },
+  { key: "reception", label: "Wedding Reception · Saturday, May 15", short: "Reception",
+    when: "5:30 – 10:00 PM", where: "Bayberry Garden, 225 Dyer St, Providence",
+    map: "https://www.google.com/maps/search/?api=1&query=Bayberry+Garden+225+Dyer+St+Providence+RI" }
 ];
 
 // Password guests must enter to see the site (letters are not case-sensitive).
@@ -792,7 +801,7 @@ const invitedEvents = inv => EVENTS.filter(e => inv && inv[e.key]);
 
 function eventRows(idx, invited, prevRsvp) {
   return invitedEvents(invited).map(e =>
-    `<div class="event-row" data-event="${e.key}"><div class="event-label">${esc(e.label)}</div>${choice(`ev-${e.key}-${idx}`, (prevRsvp || {})[e.key], "Will attend", "Can't make it")}</div>`
+    `<div class="event-row" data-event="${e.key}"><div class="event-label">${esc(e.label)}</div>${e.when || e.where ? `<div class="event-meta">${esc(e.when || "")}${e.when && e.where ? " · " : ""}${e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${esc(e.where || "")}</a>` : esc(e.where || "")}</div>` : ""}${choice(`ev-${e.key}-${idx}`, (prevRsvp || {})[e.key], "Will attend", "Can't make it")}</div>`
   ).join("");
 }
 
