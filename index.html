@@ -211,6 +211,11 @@
   .hotel-name { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.35rem; }
   .hotel-rate { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
   .hotel a { font-size: 0.88rem; color: var(--muted); }
+  .hotel { display: flex; flex-direction: column; }
+  .hotel a.book-link, .hotel .book-soon { margin-top: 0.9rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
+  .hotel a.book-link { color: #fff; background: var(--accent); padding: 0.65rem 1rem; border-radius: 2px; align-self: flex-start; transition: background 0.2s; }
+  .hotel a.book-link:hover { background: var(--accent-dark); }
+  .hotel .book-soon { color: var(--muted); font-weight: 400; }
 
   /* ---------- Buttons & forms ---------- */
   .btn {
@@ -465,17 +470,19 @@
     <div class="divider"></div>
     <div class="info-block">
       <h3>Hotel Block</h3>
-      <p>We've reserved rooms at two hotels in Providence. Mention the "Shailja &amp; Stephen Wedding" for the group rate. Book by April 14, 2027.</p>
+      <p>We've reserved blocks of rooms at two hotels in Providence. Use the Group Block Links below to reserve your room at our special rate.</p>
       <div class="hotels">
         <div class="hotel">
           <div class="hotel-name">Homewood Suites by Hilton Providence Downtown</div>
           <div class="hotel-rate">$249 / night</div>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Homewood+Suites+by+Hilton+Providence+Downtown+5+Exchange+St" target="_blank" rel="noopener">5 Exchange St, Providence, RI 02903</a>
+          <a class="book-link" href="https://www.hilton.com/en/attend-my-event/pvdexhw-gsw-e8059477-f399-4151-a748-dd5a933c021b/" target="_blank" rel="noopener">Group Block Link &rarr;</a>
         </div>
         <div class="hotel">
           <div class="hotel-name">Hilton Garden Inn Providence Waterfront</div>
           <div class="hotel-rate">$199 / night</div>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Hilton+Garden+Inn+Providence+220+India+St" target="_blank" rel="noopener">220 India St, Providence, RI 02903</a>
+          <span class="book-soon">Group Block Link coming soon</span>
         </div>
       </div>
     </div>
