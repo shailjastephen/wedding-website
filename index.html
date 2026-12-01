@@ -6,6 +6,8 @@
 <title>Shailja & Stephen · May 14–15, 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
   /* ============================================================
      THEME — change these colors to restyle the whole site
@@ -206,6 +208,21 @@
   .todo p { color: var(--muted); font-size: 0.92rem; flex: 1; }
   .todo a { margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-dark); text-decoration: none; }
   .todo a:hover { text-decoration: underline; }
+  .travel-map { height: 380px; margin-top: 1.1rem; border: 1px solid var(--line); background: #eef0ea; z-index: 0; }
+  .map-legend { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem 1.25rem; margin-top: 0.9rem; padding: 0; }
+  .map-legend li { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; color: var(--ink); }
+  .map-legend li:hover span.lname { text-decoration: underline; }
+  .map-legend small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .map-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; }
+  .map-pin span { transform: rotate(45deg); color: #fff; font: 600 13px/1 var(--sans); }
+  .map-pin.is-hotel { background: var(--accent); }
+  .map-pin.is-venue { background: #722f37; }
+  .legend-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 600 12px/24px var(--sans); text-align: center; }
+  .legend-dot.is-hotel { background: var(--accent); }
+  .legend-dot.is-venue { background: #722f37; }
+  .leaflet-popup-content { font-family: var(--sans); font-size: 0.85rem; line-height: 1.45; }
+  .leaflet-popup-content b { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
+  .leaflet-popup-content a { color: var(--accent-dark); }
   .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   .hotel { background: var(--paper); border: 1px solid var(--line); padding: 1.25rem 1.4rem; }
   .hotel-name { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.35rem; }
@@ -487,6 +504,12 @@
       </div>
     </div>
     <div class="info-block">
+      <h3>Map</h3>
+      <p>Where everything is, from the hotels to the celebrations. Tap a pin or a name for the address and directions.</p>
+      <div id="travel-map" class="travel-map" role="region" aria-label="Map of the hotels and wedding venues"></div>
+      <ol class="map-legend" id="map-legend"></ol>
+    </div>
+    <div class="info-block">
       <h3>Airports</h3>
       <p>Rhode Island T.F. Green International Airport (PVD) in Warwick is about 15 minutes from downtown Providence. Boston Logan (BOS) is about an hour away, and Amtrak stops at Providence Station.</p>
     </div>
@@ -708,6 +731,46 @@ function showTab(id) {
   panels.forEach(p => p.classList.toggle("active", p.id === id));
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (history.replaceState) history.replaceState(null, "", "#" + id);
+  if (id === "travel") initTravelMap();
+}
+
+// ---------- Travel & Stay map ----------
+// The Ceremony is intentionally not on this public map.
+const MAP_PLACES = [
+  { n: 1, kind: "hotel", name: "Homewood Suites by Hilton Providence Downtown", addr: "5 Exchange St, Providence, RI 02903", lat: 41.826595, lng: -71.411361 },
+  { n: 2, kind: "hotel", name: "Hilton Garden Inn Providence Waterfront", addr: "220 India St, Providence, RI 02903", lat: 41.818513, lng: -71.391055 },
+  { n: 3, kind: "venue", name: "Pizza Marvin", note: "Pizza Party · Friday, May 14", addr: "468 Wickenden St, Providence, RI 02903", lat: 41.820436, lng: -71.393720 },
+  { n: 4, kind: "venue", name: "Bayberry Garden", note: "Wedding Reception · Saturday, May 15", addr: "225 Dyer St, Providence, RI 02903", lat: 41.820247, lng: -71.408605 }
+];
+let travelMap = null;
+function initTravelMap() {
+  const el = document.getElementById("travel-map");
+  if (!el) return;
+  if (travelMap) { setTimeout(() => travelMap.invalidateSize(), 50); return; }
+  if (!window.L) {                                   // map library still loading (or blocked)
+    if (!initTravelMap.tries) initTravelMap.tries = 0;
+    if (++initTravelMap.tries < 40) return setTimeout(initTravelMap, 150);
+    el.style.display = "none"; return;
+  }
+  const dirs = p => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + ", " + p.addr);
+  travelMap = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19, subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(travelMap);
+  const markers = MAP_PLACES.map(p => {
+    const icon = L.divIcon({ className: "", html: `<div class="map-pin is-${p.kind}"><span>${p.n}</span></div>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
+    return L.marker([p.lat, p.lng], { icon, title: p.name }).addTo(travelMap).bindPopup(
+      `<b>${esc(p.name)}</b><br>${p.note ? esc(p.note) + "<br>" : ""}${esc(p.addr)}<br><a href="${dirs(p)}" target="_blank" rel="noopener">Directions &rarr;</a>`);
+  });
+  travelMap.fitBounds(L.latLngBounds(MAP_PLACES.map(p => [p.lat, p.lng])).pad(0.25));
+  document.getElementById("map-legend").innerHTML = MAP_PLACES.map((p, i) =>
+    `<li data-i="${i}"><span class="legend-dot is-${p.kind}">${p.n}</span><span><span class="lname">${esc(p.name)}</span><small>${esc(p.note || "Hotel")}</small></span></li>`).join("");
+  document.querySelectorAll("#map-legend li").forEach(li => li.addEventListener("click", () => {
+    const m = markers[+li.dataset.i];
+    travelMap.setView(m.getLatLng(), 16); m.openPopup();
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
 }
 tabButtons.forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.goto)));
