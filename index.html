@@ -297,6 +297,10 @@
   .choice label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .event-row { margin-bottom: 0.9rem; }
+  .emails-on-file { background: #fff; border: 1px solid var(--line); padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; }
+  .emails-on-file .field-label { margin-bottom: 0.3rem; }
+  .emails-on-file ul { list-style: none; padding: 0; margin: 0; }
+  .emails-on-file li { color: var(--ink); }
   .field-hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
   .event-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.6rem; }
   .event-head .event-label { margin-bottom: 0.15rem; }
@@ -618,9 +622,10 @@
         <div id="guest-list"></div>
 
         <div style="margin-top:1.25rem">
-          <label class="field-label" for="confirm-email">Email for your confirmation (optional)</label>
-          <input type="email" id="confirm-email" placeholder="you@example.com" autocomplete="email" />
-          <p class="field-hint">We'll email you a copy of your answers. If we already have your email, you'll get one either way.</p>
+          <div id="emails-on-file" class="emails-on-file hidden"></div>
+          <label class="field-label" for="confirm-email" id="confirm-email-label">Email for your confirmation (optional)</label>
+          <input type="text" inputmode="email" id="confirm-email" placeholder="you@example.com" autocomplete="email" />
+          <p class="field-hint" id="confirm-email-hint">We'll email you a copy of your answers. To add more than one address, separate them with commas.</p>
         </div>
 
         <div style="margin-top:1.25rem">
@@ -961,6 +966,15 @@ function renderParty(data) {
   });
   $("guest-list").innerHTML = html;
   $("party-note").value = data.note || "";
+  const onFile = data.emailsOnFile || [];
+  $("emails-on-file").classList.toggle("hidden", !onFile.length);
+  $("emails-on-file").innerHTML = onFile.length
+    ? `<div class="field-label">We'll send your confirmation to</div><ul>${onFile.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : "";
+  $("confirm-email-label").textContent = onFile.length ? "Add another email (optional)" : "Email for your confirmation (optional)";
+  $("confirm-email-hint").textContent = onFile.length
+    ? "Want a copy sent somewhere else too? Add it here. Separate more than one address with commas."
+    : "We'll email you a copy of your answers. To add more than one address, separate them with commas.";
+  $("confirm-email").value = "";
   $("party-msg").textContent = "";
   document.querySelectorAll("#guest-list .guest").forEach(card => {
     card.addEventListener("change", () => refreshCard(card));
@@ -1015,7 +1029,10 @@ $("step-party").addEventListener("submit", async e => {
     }
   }
   const confirmEmail = $("confirm-email").value.trim();
-  if (!problem && confirmEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(confirmEmail)) problem = "Please check the email address for your confirmation.";
+  const extraEmails = confirmEmail.split(/[,;\s]+/).filter(Boolean);
+  const badEmail = extraEmails.find(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+  if (!problem && badEmail) problem = `"${badEmail}" doesn't look like an email address. Please check the email box (allergies go in the dietary box above).`;
+  if (!problem && extraEmails.length > 5) problem = "Please add no more than 5 email addresses.";
   if (problem) { msg.textContent = problem; return; }
 
   const payload = { action: "submit", query: currentQuery, guests, plusOnes, note: $("party-note").value.trim(),
