@@ -225,6 +225,10 @@
   .leaflet-popup-content { font-family: var(--sans); font-size: 0.85rem; line-height: 1.45; }
   .leaflet-popup-content b { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
   .leaflet-popup-content a { color: var(--accent-dark); }
+  .deadline-callout { margin: 1.1rem 0 0.9rem; padding: 0.8rem 1.1rem; border: 2px solid var(--accent); border-left-width: 6px; background: var(--paper); color: var(--accent) !important; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+  .block-note { font-size: 0.95rem; font-style: italic; }
+  .block-note strong { color: var(--ink); font-style: normal; }
+  .coming-soon { font-style: italic; color: var(--gold) !important; }
   .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   .hotel { background: var(--paper); border: 1px solid var(--line); padding: 1.25rem 1.4rem; }
   .hotel-name { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.35rem; }
@@ -493,7 +497,9 @@
     <div class="divider"></div>
     <div class="info-block">
       <h3>Hotel Block</h3>
-      <p>We've reserved blocks of rooms at two hotels in Providence. Use the Group Block Links below to reserve your room at our special rate. <strong>Reservations must be made by April 14, 2027.</strong></p>
+      <p>We've reserved blocks of rooms at two hotels in Providence. Use the Group Block Links below to reserve your room at our special rate.</p>
+      <p class="deadline-callout">Reservations must be made by April 14, 2027</p>
+      <p class="block-note">Providence is busy in May, so both hotel blocks require a <strong>two-night minimum</strong>. If you'd like to stay just one night, or are looking for a more affordable option, you're welcome to book outside the block or at another hotel. You'll find more options under Additional Hotel Options below.</p>
       <div class="hotels">
         <div class="hotel">
           <div class="hotel-name">Homewood Suites by Hilton Providence Downtown</div>
@@ -508,6 +514,11 @@
           <a class="book-link" href="https://group.hiltongardeninn.com/6h17a0" target="_blank" rel="noopener">Group Block Link &rarr;</a>
         </div>
       </div>
+    </div>
+    <div class="info-block" id="more-hotels">
+      <h3>Additional Hotel Options</h3>
+      <p>More places to stay in and around Providence, for one-night stays or other budgets. These aren't part of our hotel block, so book directly with the hotel.</p>
+      <p class="coming-soon">More options coming soon. Check back here!</p>
     </div>
     <div class="info-block">
       <h3>Map</h3>
