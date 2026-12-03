@@ -228,7 +228,18 @@
   .deadline-callout { margin: 1.1rem 0 0.9rem; padding: 0.8rem 1.1rem; border: 2px solid var(--accent); border-left-width: 6px; background: var(--paper); color: var(--accent) !important; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
   .block-note { font-size: 0.95rem; font-style: italic; }
   .block-note strong { color: var(--ink); font-style: normal; }
-  .coming-soon { font-style: italic; color: var(--gold) !important; }
+  .sub-head { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--accent); margin: 1.6rem 0 0.2rem; }
+  .sub-note { font-size: 0.92rem; }
+  .hotel-list { list-style: none; padding: 0; margin: 0.6rem 0 0; border-top: 1px solid var(--line, #e6dfd3); }
+  .hotel-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; padding: 0.6rem 0.1rem; border-bottom: 1px solid var(--line, #e6dfd3); }
+  .hotel-list a.hotel-link { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .hotel-list a.hotel-link:hover { color: var(--accent); }
+  .hotel-list .hotel-addr { font-size: 0.85rem; color: var(--muted); }
+  .alt-hotels { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.8rem; }
+  .alt-hotel { padding: 0.95rem 1.1rem; }
+  .alt-hotel a.site-link { margin-top: 0.55rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .alt-hotel a.site-link:hover { text-decoration: underline; }
+  .alt-hotel .hotel-name { font-size: 1.1rem; margin-bottom: 0.25rem; }
   .hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   .hotel { background: var(--paper); border: 1px solid var(--line); padding: 1.25rem 1.4rem; }
   .hotel-name { font-family: var(--serif); font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.35rem; }
@@ -515,20 +526,41 @@
         </div>
       </div>
     </div>
-    <div class="info-block" id="more-hotels">
-      <h3>Additional Hotel Options</h3>
-      <p>More places to stay in and around Providence, for one-night stays or other budgets. These aren't part of our hotel block, so book directly with the hotel.</p>
-      <p class="coming-soon">More options coming soon. Check back here!</p>
-    </div>
     <div class="info-block">
       <h3>Map</h3>
       <p>Where everything is, from the hotels to the celebrations. Tap an icon or a name for the address and directions.</p>
       <div id="travel-map" class="travel-map" role="region" aria-label="Map of the hotels and wedding venues"></div>
       <ol class="map-legend" id="map-legend"></ol>
     </div>
+    <div class="info-block" id="more-hotels">
+      <h3>Additional Hotel Options</h3>
+      <p>These aren't part of our hotel block, so book directly with the hotel. They're good choices for one-night stays or other budgets.</p>
+      <h4 class="sub-head">Hotels in Providence</h4>
+      <ul class="hotel-list">
+        <li><a class="hotel-link" href="https://www.marriott.com/en-us/hotels/pvdal-aloft-providence-downtown/overview/" target="_blank" rel="noopener">Aloft Providence Downtown</a><span class="hotel-addr">191 Dorrance St, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.hilton.com/en/hotels/pvdwyhx-hampton-suites-providence-downtown/" target="_blank" rel="noopener">Hampton Inn &amp; Suites Providence Downtown</a><span class="hotel-addr">58 Weybosset St, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.hotelprovidence.com/" target="_blank" rel="noopener">Hotel Providence</a><span class="hotel-addr">139 Mathewson St, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.hilton.com/en/hotels/pvdgpgu-graduate-providence/" target="_blank" rel="noopener">Graduate by Hilton Providence</a><span class="hotel-addr">11 Dorrance St, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.marriott.com/en-us/hotels/pvddt-courtyard-providence-downtown/overview/" target="_blank" rel="noopener">Courtyard by Marriott Providence Downtown</a><span class="hotel-addr">32 Exchange Terrace, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.marriott.com/en-us/hotels/pvdwr-residence-inn-providence-downtown/overview/" target="_blank" rel="noopener">Residence Inn by Marriott Providence Downtown</a><span class="hotel-addr">100 Sabin St, Providence</span></li>
+        <li><a class="hotel-link" href="https://www.omnihotels.com/hotels/providence" target="_blank" rel="noopener">Omni Providence Hotel</a><span class="hotel-addr">1 W Exchange St, Providence</span></li>
+      </ul>
+      <h4 class="sub-head">Hotels a Little Further Away</h4>
+      <p class="sub-note">About a 15–20 minute drive from downtown, and often more affordable. You'll want a car or rideshare to get to the celebrations.</p>
+      <ul class="hotel-list">
+        <li><a class="hotel-link" href="https://www.marriott.com/en-us/hotels/pvdwf-fairfield-inn-and-suites-providence-airport-warwick/overview/" target="_blank" rel="noopener">Fairfield by Marriott Inn &amp; Suites Providence Airport Warwick</a><span class="hotel-addr">1940 Post Rd, Warwick, RI</span></li>
+        <li><a class="hotel-link" href="https://www.ihg.com/holidayinnexpress/hotels/us/en/warwick/wrwjf/hoteldetail" target="_blank" rel="noopener">Holiday Inn Express &amp; Suites Warwick-Providence (Airport)</a><span class="hotel-addr">901 Jefferson Blvd, Warwick, RI</span></li>
+        <li><a class="hotel-link" href="https://www.hyatt.com/hyatt-place/en-US/pvdzw-hyatt-place-warwick-providence-airport" target="_blank" rel="noopener">Hyatt Place Warwick / Providence Airport</a><span class="hotel-addr">800 Jefferson Blvd, Warwick, RI</span></li>
+        <li><a class="hotel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Crowne+Plaza+Providence-Warwick+Airport+Warwick+RI" target="_blank" rel="noopener">Crowne Plaza Providence-Warwick (Airport)</a><span class="hotel-addr">Warwick, RI</span></li>
+        <li><a class="hotel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Hampton+Inn+Seekonk+1030+Fall+River+Ave+Seekonk+MA" target="_blank" rel="noopener">Hampton Inn Seekonk</a><span class="hotel-addr">1030 Fall River Ave, Seekonk, MA</span></li>
+        <li><a class="hotel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Best+Western+Providence-Seekonk+Inn+45+Mink+St+Seekonk+MA" target="_blank" rel="noopener">Best Western Providence-Seekonk Inn</a><span class="hotel-addr">45 Mink St, Seekonk, MA</span></li>
+        <li><a class="hotel-link" href="https://www.google.com/maps/search/?api=1&amp;query=Courtyard+Providence+Lincoln+636+George+Washington+Hwy+Lincoln+RI" target="_blank" rel="noopener">Courtyard Providence Lincoln</a><span class="hotel-addr">636 George Washington Hwy, Lincoln, RI</span></li>
+      </ul>
+    </div>
     <div class="info-block">
-      <h3>Airports</h3>
-      <p>Rhode Island T.F. Green International Airport (PVD) in Warwick is about 15 minutes from downtown Providence. Boston Logan (BOS) is about an hour away, and Amtrak stops at Providence Station.</p>
+      <h3>Getting Here</h3>
+      <p><strong>By train:</strong> Amtrak and the MBTA Commuter Rail both stop at Providence Station (100 Gaspee St), across from the State House in downtown Providence. It's about a 10-minute walk to most downtown hotels, including Homewood Suites. Hilton Garden Inn Waterfront is a short drive or rideshare away.</p>
+      <p><strong>By plane:</strong> Rhode Island T.F. Green International Airport (PVD) in Warwick is about 15 minutes from downtown Providence. Boston Logan (BOS) is about an hour away.</p>
     </div>
   </div>
 </section>
