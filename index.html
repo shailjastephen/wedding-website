@@ -230,6 +230,11 @@
   .block-note strong { color: var(--ink); font-style: normal; }
   .sub-head { font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--accent); margin: 1.6rem 0 0.2rem; }
   .sub-note { font-size: 0.92rem; }
+  .getting-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.9rem; }
+  .getting-row p { margin: 0; }
+  .getting-icon { flex: 0 0 54px; width: 54px; height: 54px; border-radius: 50%; background: var(--paper); border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; }
+  .getting-icon svg { width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .getting-icon svg .fill { fill: var(--accent); stroke: none; }
   .hotel-list { list-style: none; padding: 0; margin: 0.6rem 0 0; border-top: 1px solid var(--line, #e6dfd3); }
   .hotel-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; padding: 0.6rem 0.1rem; border-bottom: 1px solid var(--line, #e6dfd3); }
   .hotel-list a.hotel-link { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
@@ -507,6 +512,17 @@
     <h2>Travel &amp; Stay</h2>
     <div class="divider"></div>
     <div class="info-block">
+      <h3>Getting Here</h3>
+      <div class="getting-row">
+        <span class="getting-icon" role="img" aria-label="By train"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="6" width="24" height="28" rx="6"/><path d="M12 20h24"/><path d="M20 6v-1h8v1"/><circle cx="18" cy="27" r="2" class="fill"/><circle cx="30" cy="27" r="2" class="fill"/><path d="M16 34l-5 8M32 34l5 8M14 39h20"/></svg></span>
+        <p>Amtrak and the MBTA Commuter Rail both stop at Providence Station (100 Gaspee St), across from the State House in downtown Providence. It's about a 10-minute walk to most downtown hotels, including Homewood Suites. Hilton Garden Inn Waterfront is a short drive or rideshare away.</p>
+      </div>
+      <div class="getting-row">
+        <span class="getting-icon" role="img" aria-label="By plane"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c2 0 3 2 3 5v10l15 9v4l-15-4v9l5 4v3l-8-2-8 2v-3l5-4v-9L6 32v-4l15-9V9c0-3 1-5 3-5z"/></svg></span>
+        <p>Rhode Island T.F. Green International Airport (PVD) in Warwick is about 15 minutes from downtown Providence. Boston Logan (BOS) is about an hour away.</p>
+      </div>
+    </div>
+    <div class="info-block">
       <h3>Hotel Block</h3>
       <p>We've reserved blocks of rooms at two hotels in Providence. Use the Group Block Links below to reserve your room at our special rate.</p>
       <p class="deadline-callout">Reservations must be made by April 14, 2027</p>
@@ -553,11 +569,6 @@
         <li><a class="hotel-link" href="https://www.hyatt.com/hyatt-place/en-US/pvdzw-hyatt-place-warwick-providence-airport" target="_blank" rel="noopener">Hyatt Place Warwick / Providence Airport</a><span class="hotel-addr">800 Jefferson Blvd, Warwick, RI</span></li>
         <li><a class="hotel-link" href="https://www.hilton.com/en/hotels/seemahx-hampton-seekonk/" target="_blank" rel="noopener">Hampton Inn Seekonk</a><span class="hotel-addr">1030 Fall River Ave, Seekonk, MA</span></li>
       </ul>
-    </div>
-    <div class="info-block">
-      <h3>Getting Here</h3>
-      <p><strong>By train:</strong> Amtrak and the MBTA Commuter Rail both stop at Providence Station (100 Gaspee St), across from the State House in downtown Providence. It's about a 10-minute walk to most downtown hotels, including Homewood Suites. Hilton Garden Inn Waterfront is a short drive or rideshare away.</p>
-      <p><strong>By plane:</strong> Rhode Island T.F. Green International Airport (PVD) in Warwick is about 15 minutes from downtown Providence. Boston Logan (BOS) is about an hour away.</p>
     </div>
   </div>
 </section>
