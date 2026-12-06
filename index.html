@@ -169,6 +169,11 @@
 
   /* ---------- Cards / details ---------- */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  /* line up the sections (date, art, time, address, evening, attire) across both cards */
+  @supports (grid-template-rows: subgrid) {
+    #details .cards > .card { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; }
+    #details .cards > .card > .attire { align-self: start; }
+  }
   .card {
     background: var(--paper); border: 1px solid var(--line);
     padding: 2rem; text-align: center;
@@ -187,7 +192,7 @@
   .program { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; color: var(--ink); }
   .program span { display: block; font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
   .card.coastal .program { border-top-color: #d5e4ea; }
-  .evening-art { display: inline-block; width: 40px; height: auto; vertical-align: -5px; margin-left: 0.35rem; opacity: 0.9; }
+  .evening-art { display: inline-block; width: 36px; height: 19px; vertical-align: middle; margin: -4px 0 -4px 0.35rem; opacity: 0.9; }
   .card-date { display: block; font-family: var(--sans); font-style: normal; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.45rem; }
   .card.coastal .card-title { color: #5f8a9b; }
   .card-art { display: block; width: 100%; max-width: 240px; height: 230px; object-fit: contain; margin: 0 auto 1.1rem; }
