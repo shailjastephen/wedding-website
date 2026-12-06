@@ -209,6 +209,10 @@
   .todo { background: var(--paper); border: 1px solid var(--line); padding: 1.6rem 1.7rem; display: flex; flex-direction: column; }
   .todo-tag { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
   .todo h3 { font-size: 1.45rem; }
+  .todo-section { text-align: center; font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: var(--accent-dark); margin: 0 0 1.4rem; }
+  .todos + .todo-section { margin-top: 3.2rem; }
+  .todo-sub { margin: -0.6rem auto 1.6rem; }
+  .todo a + a { margin-top: 0.4rem; }
   .todo p { color: var(--muted); font-size: 0.92rem; flex: 1; }
   .todo a { margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-dark); text-decoration: none; }
   .todo a:hover { text-decoration: underline; }
@@ -632,60 +636,102 @@
     <h2>Things to Do in Providence</h2>
     <div class="divider"></div>
     <p class="lead" style="margin-bottom:2.5rem">Making a weekend of it? Here are a few of our favorite ways to spend time in the Creative Capital.</p>
+    <h3 class="todo-section">Within Providence</h3>
     <div class="todos">
       <div class="todo">
-        <div class="todo-tag">See the sights</div>
-        <h3>WaterFire</h3>
-        <p>Nearly 100 bonfires blaze on the rivers through downtown, with music, from sunset to midnight. It's held on select Saturdays from late spring to fall, so check the schedule to see if a lighting falls on our weekend.</p>
-        <a href="https://waterfire.org" target="_blank" rel="noopener">WaterFire schedule &rarr;</a>
-      </div>
-      <div class="todo">
         <div class="todo-tag">Stroll</div>
-        <h3>Benefit Street &amp; College Hill</h3>
-        <p>The "Mile of History": a walk past beautifully preserved colonial and Federal-era homes. Finish at Prospect Terrace Park for a great view over the city.</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Benefit+Street+Providence+RI" target="_blank" rel="noopener">Map &rarr;</a>
+        <h3>Providence Riverwalk</h3>
+        <p>Stroll the river to Waterplace Park, take a narrated boat tour, or catch WaterFire on select Saturdays.</p>
+        <a href="https://www.providenceriver.com" target="_blank" rel="noopener">Boat tours &rarr;</a>
+        <a href="https://waterfire.org" target="_blank" rel="noopener">WaterFire schedule &rarr;</a>
       </div>
       <div class="todo">
         <div class="todo-tag">Art</div>
         <h3>RISD Museum</h3>
-        <p>The Rhode Island School of Design's museum has a wide-ranging collection, from ancient art to contemporary design, and it's just a short walk from downtown.</p>
+        <p>Rhode Island School of Design's art museum, a short walk from downtown.</p>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=RISD+Museum+Providence" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">Explore</div>
+        <h3>College Hill, Thayer Street &amp; Brown</h3>
+        <p>Wander Brown's campus, the shops on Thayer Street and historic Benefit Street.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Thayer+Street+Providence+RI" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">Eat</div>
+        <h3>Track 15</h3>
+        <p>A food hall with local chefs and a full bar in historic Union Station, steps from Homewood Suites.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Track+15+1+Union+Station+Providence+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
       <div class="todo">
         <div class="todo-tag">Eat</div>
         <h3>Federal Hill</h3>
-        <p>Providence's Little Italy. Atwells Avenue is lined with Italian restaurants, bakeries and markets. Come hungry.</p>
+        <p>Providence's Little Italy, with Italian restaurants and bakeries all along Atwells Avenue.</p>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Atwells+Avenue+Federal+Hill+Providence" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
       <div class="todo">
-        <div class="todo-tag">Wander</div>
-        <h3>Wickenden Street &amp; India Point Park</h3>
-        <p>Shops, cafés and the neighborhood around Pizza Marvin, with a waterfront park and the start of the East Bay Bike Path just down the hill.</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=India+Point+Park+Providence" target="_blank" rel="noopener">Map &rarr;</a>
+        <div class="todo-tag">Shop</div>
+        <h3>Providence Place Mall</h3>
+        <p>Downtown's indoor mall, a short walk from the hotels.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Place+Mall" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">Drink</div>
+        <h3>Narragansett Brewery</h3>
+        <p>Rhode Island's classic brewery, with a taproom and patio across from India Point Park.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Brewery+271+Tockwotton+St+Providence+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
       <div class="todo">
         <div class="todo-tag">Coffee</div>
         <h3>The Nitro Bar</h3>
-        <p>A Rhode Island favorite for nitro cold brew poured straight from the tap, made with beans from a local roaster. There are two Providence shops: Broadway in the West End, and Ives Street in Fox Point, a short walk from Pizza Marvin.</p>
+        <p>A local favorite for nitro cold brew on tap, with a shop a short walk from Pizza Marvin.</p>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Nitro+Bar+Providence+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
+    </div>
+    <h3 class="todo-section">A Little Further Away</h3>
+    <p class="lead todo-sub">Have a car and some extra time? These are worth the drive.</p>
+    <div class="todos">
       <div class="todo">
-        <div class="todo-tag">Read</div>
-        <h3>Providence Athenaeum</h3>
-        <p>A beautiful historic library on Benefit Street, and one of the oldest in the country. Step inside for a quiet moment among the stacks.</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Athenaeum" target="_blank" rel="noopener">Map &rarr;</a>
+        <div class="todo-tag">About 20 min away</div>
+        <h3>Warren</h3>
+        <p>A charming waterfront town with shops, coffee and restaurants along Water Street.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Water+Street+Warren+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
       <div class="todo">
-        <div class="todo-tag">Explore</div>
-        <h3>Roger Williams Park &amp; Zoo</h3>
-        <p>A huge Victorian-era park with lakes, gardens, a museum of natural history with a planetarium, and the Roger Williams Park Zoo.</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Roger+Williams+Park+Zoo+Providence" target="_blank" rel="noopener">Map &rarr;</a>
+        <div class="todo-tag">Warren</div>
+        <h3>Blount Clam Shack</h3>
+        <p>A seasonal clam shack in Warren, famous for its giant lobster roll and clam cakes.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Blount+Clam+Shack+335+Water+St+Warren+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
       <div class="todo">
-        <div class="todo-tag">Local tastes</div>
-        <h3>Only-in-Rhode-Island treats</h3>
-        <p>Try coffee milk, frozen lemonade, hot wieners "all the way" at Olneyville New York System, and stuffed clams ("stuffies").</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Olneyville+New+York+System+Providence" target="_blank" rel="noopener">Olneyville N.Y. System &rarr;</a>
+        <div class="todo-tag">About 25 min away</div>
+        <h3>Historic Bristol</h3>
+        <p>A picture-perfect harbor town with historic Hope Street and its red, white and blue center line.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Hope+Street+Bristol+RI" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">About 45 min away</div>
+        <h3>Newport</h3>
+        <p>Walk the Cliff Walk past Gilded Age mansions, then explore Thames Street and the wharves.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Newport+Cliff+Walk+RI" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">About 45 min away</div>
+        <h3>Narragansett</h3>
+        <p>A laid-back beach town with a seawall along the ocean.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Town+Beach+RI" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">Narragansett</div>
+        <h3>Monahan's Clam Shack</h3>
+        <p>Clam cakes, chowder and ice cream right on the Narragansett seawall.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan%27s+Clam+Shack+190+Ocean+Rd+Narragansett+RI" target="_blank" rel="noopener">Map &rarr;</a>
+      </div>
+      <div class="todo">
+        <div class="todo-tag">Sand &amp; sea</div>
+        <h3>Beaches</h3>
+        <p>Narragansett Town Beach, Scarborough State Beach and Second Beach near Newport are lovely for a walk.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Town+Beach+RI" target="_blank" rel="noopener">Map &rarr;</a>
       </div>
     </div>
   </div>
