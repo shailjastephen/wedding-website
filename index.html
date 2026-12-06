@@ -247,6 +247,9 @@
   .eat-list li { padding: 0.32rem 0; font-size: 0.98rem; }
   .eat-list a { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .eat-list a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .eat-cols { columns: 2 220px; column-gap: 1.8rem; max-width: 560px; margin: 0 auto; }
+  .eat-cols li { break-inside: avoid; }
+  .eat-grid { max-width: 560px; }
   .eat-note { display: block; font-size: 0.78rem; color: var(--muted); }
   .map-key + .todo-section, .eat-grid + .todo-section { margin-top: 3.2rem; }
   .map-key + .todo-section { margin-top: 3.2rem; }
@@ -725,7 +728,7 @@
       <div id="explore-map-1" class="travel-map explore-map" role="region" aria-label="Map of things to do in Providence"></div>
       <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
     <h3 class="todo-section">Where We Like to Eat &amp; Drink</h3>
-    <p class="lead todo-sub">Our go-to spots for coffee, a quick bite or a sit-down dinner.</p>
+    <p class="lead todo-sub">Our go-to spots in Providence for coffee, a quick bite or a sit-down dinner.</p>
     <div class="eat-grid">
       <div class="eat-col">
         <h4>Coffee &amp; Bakeries</h4>
@@ -760,22 +763,7 @@
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sandwich+Hut+Providence%2C+RI" target="_blank" rel="noopener">Sandwich Hut</a></li>
         </ul>
       </div>
-      <div class="eat-col">
-        <h4>Outside Providence</h4>
-        <ul class="eat-list">
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Joe%27s+Pizza+Warwick%2C+RI" target="_blank" rel="noopener">Joe&#x27;s Pizza</a> <span class="eat-note">Warwick</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mrs+Momo+All+You+Can+Eat+Sushi+Warwick%2C+RI" target="_blank" rel="noopener">Mrs Momo All You Can Eat Sushi</a> <span class="eat-note">Warwick</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mi+Campo+Pupuseria+Olneyville%2C+RI" target="_blank" rel="noopener">Mi Campo Pupuseria</a> <span class="eat-note">Olneyville</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Olneyville+New+York+System+Restaurant+Olneyville%2C+RI" target="_blank" rel="noopener">Olneyville New York System Restaurant</a> <span class="eat-note">Olneyville</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chong+Qing+House+East+Providence%2C+RI" target="_blank" rel="noopener">Chong Qing House</a> <span class="eat-note">East Providence</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Matunuck+Oyster+Bar+South+Kingstown%2C+RI" target="_blank" rel="noopener">Matunuck Oyster Bar</a> <span class="eat-note">South Kingstown</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Blount+Clam+Shack+Warren%2C+RI" target="_blank" rel="noopener">Blount Clam Shack</a> <span class="eat-note">Warren</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan%27s+Clam+Shack+Narragansett%2C+RI" target="_blank" rel="noopener">Monahan&#x27;s Clam Shack</a> <span class="eat-note">Narragansett</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ragged+Island+Brewery+Portsmouth%2C+RI" target="_blank" rel="noopener">Ragged Island Brewery</a> <span class="eat-note">Portsmouth</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sakonnet+Winery+Tiverton%2C+RI" target="_blank" rel="noopener">Sakonnet Winery</a> <span class="eat-note">Tiverton</span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Mooring+Newport%2C+RI" target="_blank" rel="noopener">The Mooring</a> <span class="eat-note">Newport</span></li>
-        </ul>
-      </div>
+    </div>
     <h3 class="todo-section">A Little Further Away</h3>
     <p class="lead todo-sub">Have a little extra time and a car? These are worth the drive.</p>
       <ul class="todo-list">
@@ -822,7 +810,20 @@
       </ul>
       <div id="explore-map-2" class="travel-map explore-map" role="region" aria-label="Map of places a little further away"></div>
       <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
-    </div>
+    <h3 class="todo-section">Where We Like to Eat &amp; Drink Outside Providence</h3>
+    <ul class="eat-list eat-cols">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Joe%27s+Pizza+Warwick%2C+RI" target="_blank" rel="noopener">Joe&#x27;s Pizza</a> <span class="eat-note">Warwick</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mrs+Momo+All+You+Can+Eat+Sushi+Warwick%2C+RI" target="_blank" rel="noopener">Mrs Momo All You Can Eat Sushi</a> <span class="eat-note">Warwick</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mi+Campo+Pupuseria+Olneyville%2C+RI" target="_blank" rel="noopener">Mi Campo Pupuseria</a> <span class="eat-note">Olneyville</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Olneyville+New+York+System+Restaurant+Olneyville%2C+RI" target="_blank" rel="noopener">Olneyville New York System Restaurant</a> <span class="eat-note">Olneyville</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chong+Qing+House+East+Providence%2C+RI" target="_blank" rel="noopener">Chong Qing House</a> <span class="eat-note">East Providence</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Matunuck+Oyster+Bar+South+Kingstown%2C+RI" target="_blank" rel="noopener">Matunuck Oyster Bar</a> <span class="eat-note">South Kingstown</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Blount+Clam+Shack+Warren%2C+RI" target="_blank" rel="noopener">Blount Clam Shack</a> <span class="eat-note">Warren</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan%27s+Clam+Shack+Narragansett%2C+RI" target="_blank" rel="noopener">Monahan&#x27;s Clam Shack</a> <span class="eat-note">Narragansett</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ragged+Island+Brewery+Portsmouth%2C+RI" target="_blank" rel="noopener">Ragged Island Brewery</a> <span class="eat-note">Portsmouth</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sakonnet+Winery+Tiverton%2C+RI" target="_blank" rel="noopener">Sakonnet Winery</a> <span class="eat-note">Tiverton</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Mooring+Newport%2C+RI" target="_blank" rel="noopener">The Mooring</a> <span class="eat-note">Newport</span></li>
+    </ul>
   </div>
 </section>
 
