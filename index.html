@@ -221,6 +221,14 @@
   .todo-list p a:not(.todo-extra) { color: var(--accent-dark); }
   .todo-extra { margin-left: 0.5rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-dark); white-space: nowrap; }
   .todo-list + .todo-section { margin-top: 3.2rem; }
+  .map-key + .todo-section { margin-top: 3.2rem; }
+  .explore-map { max-width: 680px; margin: 1.4rem auto 0; height: 400px; }
+  .spot-pin { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; font: 600 13px/1 var(--sans); }
+  .todo-name-wrap { display: inline-flex; align-items: baseline; gap: 0.55rem; }
+  .todo-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #fff; font: 600 11px/22px var(--sans); text-align: center; position: relative; top: -2px; }
+  .map-key { max-width: 680px; margin: 0.6rem auto 0; font-size: 0.8rem; color: var(--muted); display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+  .map-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .map-key i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
   .todo-sub { margin: -0.6rem auto 1.6rem; }
   .todo a + a { margin-top: 0.4rem; }
   .todo p { color: var(--muted); font-size: 0.92rem; flex: 1; }
@@ -649,63 +657,65 @@
     <h3 class="todo-section">Within Providence</h3>
       <ul class="todo-list">
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Riverwalk+Waterplace+Park" target="_blank" rel="noopener">Providence Riverwalk</a><span class="todo-meta">Stroll</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">1</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Riverwalk+Waterplace+Park" target="_blank" rel="noopener">Providence Riverwalk</a></span><span class="todo-meta">Stroll</span></div>
           <p>Stroll the river to Waterplace Park, take a narrated boat tour, or catch WaterFire on select Saturdays. <a class="todo-extra" href="https://www.providenceriver.com" target="_blank" rel="noopener">Boat tours</a> <a class="todo-extra" href="https://waterfire.org" target="_blank" rel="noopener">WaterFire schedule</a></p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=RISD+Museum+Providence" target="_blank" rel="noopener">RISD Museum</a><span class="todo-meta">Art</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">2</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=RISD+Museum+Providence" target="_blank" rel="noopener">RISD Museum</a></span><span class="todo-meta">Art</span></div>
           <p>Rhode Island School of Design's art museum, a short walk from downtown.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Thayer+Street+Providence+RI" target="_blank" rel="noopener">College Hill, Thayer Street &amp; Brown</a><span class="todo-meta">Explore</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">3</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Thayer+Street+Providence+RI" target="_blank" rel="noopener">College Hill, Thayer Street &amp; Brown</a></span><span class="todo-meta">Explore</span></div>
           <p>Wander Brown's campus, the shops on Thayer Street and historic Benefit Street.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Track+15+1+Union+Station+Providence+RI" target="_blank" rel="noopener">Track 15</a><span class="todo-meta">Eat</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">4</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Track+15+1+Union+Station+Providence+RI" target="_blank" rel="noopener">Track 15</a></span><span class="todo-meta">Eat</span></div>
           <p>A food hall with local chefs and a full bar in historic Union Station, steps from Homewood Suites.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Atwells+Avenue+Federal+Hill+Providence" target="_blank" rel="noopener">Federal Hill</a><span class="todo-meta">Eat</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">5</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Atwells+Avenue+Federal+Hill+Providence" target="_blank" rel="noopener">Federal Hill</a></span><span class="todo-meta">Eat</span></div>
           <p>Providence's Little Italy, with Italian restaurants and bakeries all along Atwells Avenue.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Place+Mall" target="_blank" rel="noopener">Providence Place Mall</a><span class="todo-meta">Shop</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">6</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Providence+Place+Mall" target="_blank" rel="noopener">Providence Place Mall</a></span><span class="todo-meta">Shop</span></div>
           <p>Downtown's indoor mall, a short walk from the hotels.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Brewery+271+Tockwotton+St+Providence+RI" target="_blank" rel="noopener">Narragansett Brewery</a><span class="todo-meta">Drink</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">7</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Brewery+271+Tockwotton+St+Providence+RI" target="_blank" rel="noopener">Narragansett Brewery</a></span><span class="todo-meta">Drink</span></div>
           <p>Rhode Island's classic brewery, with a taproom and patio across from India Point Park.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=The+Nitro+Bar+Providence+RI" target="_blank" rel="noopener">The Nitro Bar</a><span class="todo-meta">Coffee</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">8</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=The+Nitro+Bar+Providence+RI" target="_blank" rel="noopener">The Nitro Bar</a></span><span class="todo-meta">Coffee</span></div>
           <p>A local favorite for nitro cold brew on tap, with a shop a short walk from Pizza Marvin.</p>
         </li>
       </ul>
+      <div id="explore-map-1" class="travel-map explore-map" role="region" aria-label="Map of things to do in Providence"></div>
+      <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
     <h3 class="todo-section">A Little Further Away</h3>
     <p class="lead todo-sub">Have a car and some extra time? These are worth the drive.</p>
       <ul class="todo-list">
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Water+Street+Warren+RI" target="_blank" rel="noopener">Warren</a><span class="todo-meta">About 20 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">1</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Water+Street+Warren+RI" target="_blank" rel="noopener">Warren</a></span><span class="todo-meta">About 20 min away</span></div>
           <p>A charming waterfront town with shops, coffee and restaurants along Water Street, plus <a href="https://www.google.com/maps/search/?api=1&amp;query=Blount+Clam+Shack+335+Water+St+Warren+RI" target="_blank" rel="noopener">Blount Clam Shack</a>, a go-to spot for us.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Beehive+Cafe+10+Franklin+St+Bristol+RI" target="_blank" rel="noopener">The Beehive Café</a><span class="todo-meta">Bristol · About 25 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">2</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Beehive+Cafe+10+Franklin+St+Bristol+RI" target="_blank" rel="noopener">The Beehive Café</a></span><span class="todo-meta">Bristol · About 25 min away</span></div>
           <p>A cozy café for coffee and breakfast in Bristol, with a porch looking out over the bay.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Newport+Cliff+Walk+RI" target="_blank" rel="noopener">Newport</a><span class="todo-meta">About 45 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">3</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Newport+Cliff+Walk+RI" target="_blank" rel="noopener">Newport</a></span><span class="todo-meta">About 45 min away</span></div>
           <p>Walk the Cliff Walk past Gilded Age mansions, then explore Thames Street and the wharves.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Beavertail+State+Park+Jamestown+RI" target="_blank" rel="noopener">Beavertail State Park</a><span class="todo-meta">Jamestown · About 40 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">4</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Beavertail+State+Park+Jamestown+RI" target="_blank" rel="noopener">Beavertail State Park</a></span><span class="todo-meta">Jamestown · About 40 min away</span></div>
           <p>Rocky shoreline, ocean views and a historic lighthouse at the tip of Jamestown.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Sachuest+Point+National+Wildlife+Refuge+Middletown+RI" target="_blank" rel="noopener">Sachuest Point National Wildlife Refuge</a><span class="todo-meta">Middletown · About 45 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">5</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Sachuest+Point+National+Wildlife+Refuge+Middletown+RI" target="_blank" rel="noopener">Sachuest Point National Wildlife Refuge</a></span><span class="todo-meta">Middletown · About 45 min away</span></div>
           <p>Easy coastal trails with sweeping ocean views and great birdwatching, just outside Newport.</p>
         </li>
         <li>
-          <div class="todo-row"><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Town+Beach+RI" target="_blank" rel="noopener">Narragansett</a><span class="todo-meta">About 45 min away</span></div>
+          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">6</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Town+Beach+RI" target="_blank" rel="noopener">Narragansett</a></span><span class="todo-meta">About 45 min away</span></div>
           <p>A laid-back beach town with a seawall along the ocean, and home to <a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan%27s+Clam+Shack+190+Ocean+Rd+Narragansett+RI" target="_blank" rel="noopener">Monahan's Clam Shack</a>, one of our favorites.</p>
         </li>
         <li>
@@ -713,6 +723,8 @@
           <p>Narragansett Town Beach, Scarborough State Beach and Second Beach near Newport are lovely for a walk.</p>
         </li>
       </ul>
+      <div id="explore-map-2" class="travel-map explore-map" role="region" aria-label="Map of places a little further away"></div>
+      <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
   </div>
 </section>
 
@@ -910,6 +922,7 @@ function showTab(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (history.replaceState) history.replaceState(null, "", "#" + id);
   if (id === "travel") initTravelMap();
+  if (id === "explore") initExploreMaps();
 }
 
 // ---------- Travel & Stay map ----------
@@ -958,6 +971,42 @@ function initTravelMap() {
     travelMap.setView(m.getLatLng(), 16); m.openPopup();
     el.scrollIntoView({ behavior: "smooth", block: "center" });
   }));
+}
+
+// ---------- Things to Do maps ----------
+const EXPLORE_HOTELS = MAP_PLACES.filter(p => p.kind === "hotel");
+const EXPLORE_SETS = [
+  { id: "explore-map-1", spots: [{"n": 1, "name": "Providence Riverwalk", "lat": 41.8249, "lng": -71.4093, "addr": "Along the Providence River"}, {"n": 2, "name": "RISD Museum", "lat": 41.8265, "lng": -71.4076, "addr": "224 Benefit St"}, {"n": 3, "name": "College Hill, Thayer Street & Brown", "lat": 41.828, "lng": -71.4006, "addr": "Thayer St"}, {"n": 4, "name": "Track 15", "lat": 41.8262, "lng": -71.4127, "addr": "1 Union Station"}, {"n": 5, "name": "Federal Hill", "lat": 41.8204, "lng": -71.4263, "addr": "Atwells Ave"}, {"n": 6, "name": "Providence Place Mall", "lat": 41.8287, "lng": -71.4155, "addr": "1 Providence Pl"}, {"n": 7, "name": "Narragansett Brewery", "lat": 41.8187, "lng": -71.3888, "addr": "271 Tockwotton St"}, {"n": 8, "name": "The Nitro Bar", "lat": 41.8223, "lng": -71.392, "addr": "Ives St, Fox Point"}], hotels: EXPLORE_HOTELS },
+  { id: "explore-map-2", spots: [{"n": 1, "name": "Warren", "lat": 41.7283, "lng": -71.2852, "addr": "Water St \u00b7 Blount Clam Shack"}, {"n": 2, "name": "The Beehive Caf\u00e9", "lat": 41.67, "lng": -71.2785, "addr": "10 Franklin St, Bristol"}, {"n": 3, "name": "Newport", "lat": 41.487, "lng": -71.314, "addr": "Thames St & Cliff Walk"}, {"n": 4, "name": "Beavertail State Park", "lat": 41.4494, "lng": -71.3995, "addr": "Jamestown"}, {"n": 5, "name": "Sachuest Point National Wildlife Refuge", "lat": 41.4796, "lng": -71.2448, "addr": "Middletown"}, {"n": 6, "name": "Narragansett", "lat": 41.4305, "lng": -71.4553, "addr": "Seawall \u00b7 Monahan's Clam Shack"}],
+     hotels: [{ name: "Our hotel blocks", addr: "Downtown Providence", lat: 41.8226, lng: -71.4012 }] }
+];
+const exploreMaps = {};
+function initExploreMaps(tries) {
+  if (!window.L) { if ((tries || 0) < 40) setTimeout(() => initExploreMaps((tries || 0) + 1), 150); else EXPLORE_SETS.forEach(s => { const el = document.getElementById(s.id); if (el) el.style.display = "none"; }); return; }
+  const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+  EXPLORE_SETS.forEach(set => {
+    const el = document.getElementById(set.id);
+    if (!el) return;
+    if (exploreMaps[set.id]) { setTimeout(() => exploreMaps[set.id].invalidateSize(), 50); return; }
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+    exploreMaps[set.id] = map;
+    L.tileLayer(esri + "World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: 'Imagery &copy; <a href="https://www.esri.com">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community' }).addTo(map);
+    L.tileLayer(esri + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, opacity: 0.9 }).addTo(map);
+    L.tileLayer(esri + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(map);
+    const dirs = p => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + ", " + p.addr);
+    const all = [];
+    set.hotels.forEach(h => {
+      const icon = L.divIcon({ className: "", html: `<div class="map-pin is-hotel"><span>${MAP_ICONS.hotel}</span></div>`, iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -34] });
+      L.marker([h.lat, h.lng], { icon, title: h.name, zIndexOffset: 500 }).addTo(map).bindPopup(`<b>${esc(h.name)}</b><br>${esc(h.addr)}`);
+      all.push([h.lat, h.lng]);
+    });
+    set.spots.forEach(s => {
+      const icon = L.divIcon({ className: "", html: `<div class="spot-pin">${s.n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+      L.marker([s.lat, s.lng], { icon, title: s.name }).addTo(map).bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.addr)}<br><a href="${dirs(s)}" target="_blank" rel="noopener">Directions &rarr;</a>`);
+      all.push([s.lat, s.lng]);
+    });
+    map.fitBounds(L.latLngBounds(all).pad(0.12));
+  });
 }
 tabButtons.forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => showTab(b.dataset.goto)));
