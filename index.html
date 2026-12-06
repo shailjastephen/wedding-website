@@ -241,6 +241,14 @@
   .todo-list p a:not(.todo-extra) { color: var(--accent-dark); }
   .todo-extra { margin-left: 0.5rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-dark); white-space: nowrap; }
   .todo-list + .todo-section { margin-top: 3.2rem; }
+  .eat-grid { margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.6rem 1.8rem; }
+  .eat-col h4 { font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+  .eat-list { list-style: none; padding: 0; margin: 0; }
+  .eat-list li { padding: 0.32rem 0; font-size: 0.98rem; }
+  .eat-list a { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .eat-list a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .eat-note { display: block; font-size: 0.78rem; color: var(--muted); }
+  .map-key + .todo-section, .eat-grid + .todo-section { margin-top: 3.2rem; }
   .map-key + .todo-section { margin-top: 3.2rem; }
   .explore-map { max-width: 680px; margin: 1.4rem auto 0; height: 400px; }
   .spot-pin { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; font: 600 13px/1 var(--sans); }
@@ -713,13 +721,61 @@
           <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">7</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=Narragansett+Brewery+271+Tockwotton+St+Providence+RI" target="_blank" rel="noopener">Narragansett Brewery</a></span></div>
           <p>Narragansett Beer's Providence brewery, with a taproom and patio across from India Point Park.</p>
         </li>
-        <li>
-          <div class="todo-row"><span class="todo-name-wrap"><span class="todo-num">8</span><a class="todo-name" href="https://www.google.com/maps/search/?api=1&amp;query=The+Nitro+Bar+134+Ives+St+Providence+RI" target="_blank" rel="noopener">The Nitro Bar</a></span></div>
-          <p>Coffee shop known for nitro cold brew on tap, at 134 Ives Street just off Wickenden Street, near Pizza Marvin.</p>
-        </li>
       </ul>
       <div id="explore-map-1" class="travel-map explore-map" role="region" aria-label="Map of things to do in Providence"></div>
       <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
+    <h3 class="todo-section">Where We Like to Eat &amp; Drink</h3>
+    <p class="lead todo-sub">Our go-to spots for coffee, a quick bite or a sit-down dinner.</p>
+    <div class="eat-grid">
+      <div class="eat-col">
+        <h4>Coffee &amp; Bakeries</h4>
+        <ul class="eat-list">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Nitro+Bar+Providence%2C+RI" target="_blank" rel="noopener">The Nitro Bar</a> <span class="eat-note">long lines, beware!</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Brown+Bee+Providence%2C+RI" target="_blank" rel="noopener">Brown Bee</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Stars+Bakery+Providence%2C+RI" target="_blank" rel="noopener">Seven Stars Bakery</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Francesca%27s+Providence%2C+RI" target="_blank" rel="noopener">Francesca&#x27;s</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dave%27s+Coffee+Providence%2C+RI" target="_blank" rel="noopener">Dave&#x27;s Coffee</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amy%27s+Place+Providence%2C+RI" target="_blank" rel="noopener">Amy&#x27;s Place</a> <span class="eat-note">long lines, beware!</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+Exchange+Providence%2C+RI" target="_blank" rel="noopener">Coffee Exchange</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Irregardless+Providence%2C+RI" target="_blank" rel="noopener">Irregardless</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Oak+Bakeshop+Providence%2C+RI" target="_blank" rel="noopener">Oak Bakeshop</a></li>
+        </ul>
+      </div>
+      <div class="eat-col">
+        <h4>Restaurants</h4>
+        <ul class="eat-list">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Dune+Brothers+Seafood+Providence%2C+RI" target="_blank" rel="noopener">Dune Brothers Seafood</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Xaco+Taco+Providence%2C+RI" target="_blank" rel="noopener">Xaco Taco</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jarit+Thai+Providence%2C+RI" target="_blank" rel="noopener">Jarit Thai</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mokban+Korean+Bistro+Providence%2C+RI" target="_blank" rel="noopener">Mokban Korean Bistro</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTT+Providence%2C+RI" target="_blank" rel="noopener">SOTT</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Pickerel+Providence%2C+RI" target="_blank" rel="noopener">Pickerel</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Al+Forno+Providence%2C+RI" target="_blank" rel="noopener">Al Forno</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=India+Restaurant+Providence%2C+RI" target="_blank" rel="noopener">India Restaurant</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Massimo+Providence%2C+RI" target="_blank" rel="noopener">Massimo</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Persimmon+Providence%2C+RI" target="_blank" rel="noopener">Persimmon</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chomp+Kitchen+Providence%2C+RI" target="_blank" rel="noopener">Chomp Kitchen</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Anna%27s+Vesuviano+Providence%2C+RI" target="_blank" rel="noopener">Anna&#x27;s Vesuviano</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Frank+%26+Laurie%27s+Providence%2C+RI" target="_blank" rel="noopener">Frank &amp; Laurie&#x27;s</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sandwich+Hut+Providence%2C+RI" target="_blank" rel="noopener">Sandwich Hut</a></li>
+        </ul>
+      </div>
+      <div class="eat-col">
+        <h4>Outside Providence</h4>
+        <ul class="eat-list">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Joe%27s+Pizza+Warwick%2C+RI" target="_blank" rel="noopener">Joe&#x27;s Pizza</a> <span class="eat-note">Warwick</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mrs+Momo+All+You+Can+Eat+Sushi+Warwick%2C+RI" target="_blank" rel="noopener">Mrs Momo All You Can Eat Sushi</a> <span class="eat-note">Warwick</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mi+Campo+Pupuseria+Olneyville%2C+RI" target="_blank" rel="noopener">Mi Campo Pupuseria</a> <span class="eat-note">Olneyville</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Olneyville+New+York+System+Restaurant+Olneyville%2C+RI" target="_blank" rel="noopener">Olneyville New York System Restaurant</a> <span class="eat-note">Olneyville</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chong+Qing+House+East+Providence%2C+RI" target="_blank" rel="noopener">Chong Qing House</a> <span class="eat-note">East Providence</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Matunuck+Oyster+Bar+South+Kingstown%2C+RI" target="_blank" rel="noopener">Matunuck Oyster Bar</a> <span class="eat-note">South Kingstown</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Blount+Clam+Shack+Warren%2C+RI" target="_blank" rel="noopener">Blount Clam Shack</a> <span class="eat-note">Warren</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan%27s+Clam+Shack+Narragansett%2C+RI" target="_blank" rel="noopener">Monahan&#x27;s Clam Shack</a> <span class="eat-note">Narragansett</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ragged+Island+Brewery+Portsmouth%2C+RI" target="_blank" rel="noopener">Ragged Island Brewery</a> <span class="eat-note">Portsmouth</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sakonnet+Winery+Tiverton%2C+RI" target="_blank" rel="noopener">Sakonnet Winery</a> <span class="eat-note">Tiverton</span></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Mooring+Newport%2C+RI" target="_blank" rel="noopener">The Mooring</a> <span class="eat-note">Newport</span></li>
+        </ul>
+      </div>
     <h3 class="todo-section">A Little Further Away</h3>
     <p class="lead todo-sub">Have a little extra time and a car? These are worth the drive.</p>
       <ul class="todo-list">
@@ -766,6 +822,7 @@
       </ul>
       <div id="explore-map-2" class="travel-map explore-map" role="region" aria-label="Map of places a little further away"></div>
       <div class="map-key"><span><i style="background:var(--accent)"></i>Our hotel blocks</span><span><i style="background:var(--gold)"></i>Numbered spots from the list above</span></div>
+    </div>
   </div>
 </section>
 
@@ -1040,7 +1097,7 @@ function initTravelMap() {
 // ---------- Things to Do maps ----------
 const EXPLORE_HOTELS = MAP_PLACES.filter(p => p.kind === "hotel");
 const EXPLORE_SETS = [
-  { id: "explore-map-1", spots: [{"n": 1, "name": "Providence Riverwalk", "lat": 41.8249, "lng": -71.4093, "addr": "Along the Providence River"}, {"n": 2, "name": "RISD Museum", "lat": 41.8265, "lng": -71.4076, "addr": "224 Benefit St"}, {"n": 3, "name": "College Hill, Thayer Street & Brown", "lat": 41.828, "lng": -71.4006, "addr": "Thayer St"}, {"n": 4, "name": "Track 15", "lat": 41.8262, "lng": -71.4127, "addr": "1 Union Station"}, {"n": 5, "name": "Federal Hill", "lat": 41.8204, "lng": -71.4263, "addr": "Atwells Ave"}, {"n": 6, "name": "Providence Place Mall", "lat": 41.8287, "lng": -71.4155, "addr": "1 Providence Pl"}, {"n": 7, "name": "Narragansett Brewery", "lat": 41.8187, "lng": -71.3888, "addr": "271 Tockwotton St"}, {"n": 8, "name": "The Nitro Bar", "lat": 41.8216, "lng": -71.3922, "addr": "134 Ives St, Providence"}], hotels: EXPLORE_HOTELS },
+  { id: "explore-map-1", spots: [{"n": 1, "name": "Providence Riverwalk", "lat": 41.8249, "lng": -71.4093, "addr": "Along the Providence River"}, {"n": 2, "name": "RISD Museum", "lat": 41.8265, "lng": -71.4076, "addr": "224 Benefit St"}, {"n": 3, "name": "College Hill, Thayer Street & Brown", "lat": 41.828, "lng": -71.4006, "addr": "Thayer St"}, {"n": 4, "name": "Track 15", "lat": 41.8262, "lng": -71.4127, "addr": "1 Union Station"}, {"n": 5, "name": "Federal Hill", "lat": 41.8204, "lng": -71.4263, "addr": "Atwells Ave"}, {"n": 6, "name": "Providence Place Mall", "lat": 41.8287, "lng": -71.4155, "addr": "1 Providence Pl"}, {"n": 7, "name": "Narragansett Brewery", "lat": 41.8187, "lng": -71.3888, "addr": "271 Tockwotton St"}], hotels: EXPLORE_HOTELS },
   { id: "explore-map-2", spots: [{"n": 1, "name": "Roger Williams Park", "lat": 41.7865, "lng": -71.4115, "addr": "Providence"}, {"name": "Lincoln Woods State Park", "lat": 41.8962, "lng": -71.4316, "addr": "Lincoln", "n": 2}, {"name": "Conimicut Point Park", "lat": 41.7178, "lng": -71.3522, "addr": "Warwick", "n": 3}, {"n": 4, "name": "Warren", "lat": 41.7283, "lng": -71.2852, "addr": "Water St \u00b7 Blount Clam Shack"}, {"n": 5, "name": "Bristol", "lat": 41.67, "lng": -71.2785, "addr": "Hope St \u00b7 The Beehive Caf\u00e9"}, {"name": "Wickford", "lat": 41.5722, "lng": -71.4472, "addr": "North Kingstown", "n": 6}, {"n": 7, "name": "Beavertail State Park", "lat": 41.4494, "lng": -71.3995, "addr": "Jamestown"}, {"n": 8, "name": "Sachuest Point National Wildlife Refuge", "lat": 41.4796, "lng": -71.2448, "addr": "Middletown"}, {"n": 9, "name": "Newport", "lat": 41.487, "lng": -71.314, "addr": "Thames St & Cliff Walk"}, {"n": 10, "name": "Narragansett", "lat": 41.4305, "lng": -71.4553, "addr": "Seawall \u00b7 Monahan's Clam Shack"}],
      hotels: [{ name: "Our hotel blocks", addr: "Downtown Providence", lat: 41.8226, lng: -71.4012 }] }
 ];
